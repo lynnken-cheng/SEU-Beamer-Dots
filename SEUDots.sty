@@ -1,0 +1,89 @@
+% SEU-Beamer-Dots | Adapted from THU-Beamer-Theme. See README.md for changes and upstream sources.
+% Adapted from THU-Beamer-Theme (Trinkle23897), Tsinghua.sty, LPPL 1.3c.
+% Modified for Southeast University: colours, typography, title graphic and text layouts.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{SEUDots}[2026/12/30 Southeast University text presentation]
+\RequirePackage[fontset=fandol]{ctex}
+\RequirePackage{graphicx}
+\mode<presentation>
+\useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
+\useinnertheme{circles}
+\setbeamertemplate{navigation symbols}[default]
+\definecolor{SEUgreen}{RGB}{77,124,44}
+\colorlet{SEUdark}{SEUgreen!52!black}
+\colorlet{SEUink}{SEUgreen!74!black}
+\setbeamercolor{structure}{fg=SEUgreen}
+\setbeamercolor{palette primary}{fg=white,bg=SEUgreen}
+\setbeamercolor{palette secondary}{fg=white,bg=SEUgreen!76!black}
+\setbeamercolor{palette tertiary}{fg=white,bg=SEUdark}
+\setbeamercolor{palette quaternary}{fg=white,bg=SEUdark}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{title}{fg=white,bg=SEUgreen}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{frametitle}{fg=white,bg=SEUgreen}
+\setbeamercolor{author in head/foot}{fg=white,bg=SEUgreen}
+\setbeamercolor{institute in head/foot}{fg=white,bg=SEUgreen}
+\setbeamercolor{title in head/foot}{fg=white,bg=SEUdark}
+\setbeamercolor{frame number}{fg=white}
+\setbeamercolor{section in toc}{fg=SEUink}
+\setbeamercolor{item projected}{fg=white,bg=SEUgreen}
+\setbeamercolor{alerted text}{fg=SEUink}
+\setbeamercolor{block title}{bg=SEUgreen,fg=white}
+\setbeamercolor{block body}{bg=SEUgreen!5,fg=black}
+\setbeamerfont{quotation}{shape=\upshape}
+% 使用 smoothbars 的单行导航，给中文章节名留出上边距。
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=9.6pt,dp=8.5pt]{section in head/foot}%
+    \insertnavigation{\paperwidth}%
+  \end{beamercolorbox}%
+}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{section in head/foot}{size=\scriptsize}
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamertemplate{section in head/foot shaded}[default][65]
+\setbeamertemplate{section in toc shaded}[default][45]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[ht=2.6ex,dp=1.15ex,leftskip=.3cm,rightskip=.3cm]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor\hfill
+    \usebeamerfont{institute in head/foot}\insertshortinstitute
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[ht=2.6ex,dp=1.15ex,leftskip=.3cm,rightskip=.3cm]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+}
+% 原模板的章节过渡页可在主文件中按需开启。
+\newcommand{\sectionoutlines}{%
+  \AtBeginSection[]{%
+    \begin{frame}
+      \tableofcontents[sectionstyle=show/shaded,hideallsubsections]
+    \end{frame}%
+  }%
+}
+\newcommand{\openingpages}{%
+  \begin{frame}
+    \titlepage
+    \centering\includegraphics[width=.20\linewidth]{pic/seu-logo.pdf}\par
+  \end{frame}
+  \begin{frame}{汇报提纲}
+    \tableofcontents[hideallsubsections]
+  \end{frame}
+}
+\newcommand{\term}[1]{{\heiti\color{SEUink}#1}}
+\newcommand{\passage}[2]{%
+  \begin{quote}
+    {\songti\color{SEUdark}\linespread{1.24}\selectfont #1\par}
+    \smallskip
+    {\raggedleft\footnotesize\color{black!72}#2\par}
+  \end{quote}%
+}
+\newcommand{\closingpage}{%
+  \begin{frame}
+    \centering
+    {\LARGE\kaishu\color{SEUink}谢谢各位，敬请指教！\par}
+  \end{frame}
+}
+\mode<all>
+
