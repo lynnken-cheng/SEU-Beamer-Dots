@@ -1,6 +1,6 @@
 # SEU Beamer Dots · 东南大学圆点导航模板
 
-适合哲学读书会、论文汇报和开题答辩的中文 Beamer 模板。采用东大绿与东南大学校徽，保留顶部章节圆点和右下角导航按钮。个人改编，非校方发布。
+适合哲学读书会、论文汇报和开题答辩的中文 Beamer 模板。采用东大绿与东南大学校徽，保留顶部章节圆点和右下角导航按钮。PDF 默认请求[全屏单页放映](#放映与单页显示)。个人改编，非校方发布。
 
 [查看 12 页模板](preview/slide.pdf) · [阅读 11 页示例《一句“我会去”算承诺吗？》](preview/example.pdf) · [编辑主文件](slide.tex)
 
@@ -62,6 +62,28 @@ xelatex slide.tex
 | --- | --- | --- |
 | 编译项目 | `⌘ + ⌥ + B` | `Ctrl + Alt + B` |
 | 打开 PDF 预览 | `⌘ + ⌥ + V` | `Ctrl + Alt + V` |
+
+## 放映与单页显示
+
+下载 [模板 PDF](preview/slide.pdf) 或 [示例 PDF](preview/example.pdf)，用桌面 PDF 阅读器打开。支持这些初始视图设置的阅读器会从第 1 页开始全屏放映，每次显示一页，整页适应屏幕。顶部圆点和右下角导航按钮仍可使用。
+
+[SEUDots.sty](SEUDots.sty) 已为两份文档统一设置放映方式。使用 `\usepackage{SEUDots}` 即可生效，无需在每份文稿中重复添加代码。
+
+```tex
+\hypersetup{
+  pdfpagemode=FullScreen,
+  pdfpagelayout=SinglePage,
+  pdfstartview=Fit
+}
+```
+
+这三个选项分别控制全屏、单页布局和初始缩放。PDF 阅读器决定是否采纳这些设置。浏览器、GitHub、Overleaf 和 VS Code 的内嵌预览可能仍连续显示多页。正式汇报前，建议用 [Adobe Acrobat](https://helpx.adobe.com/acrobat/desktop/view-and-navigate-pdfs/change-how-pdfs-are-displayed/setting-pdfs-presentation.html) 打开本地 PDF。如有全屏提示，请按需确认。
+
+**只想单页阅读，不想自动全屏？** 在该文稿的 `\usepackage{SEUDots}` 之后、`\begin{document}` 之前加入下面这一行，重新编译并打开新 PDF。其他文稿的设置不变。
+
+```tex
+\hypersetup{pdfpagemode=UseNone}
+```
 
 ## 如何换成自己的汇报
 

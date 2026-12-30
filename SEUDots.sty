@@ -6,6 +6,12 @@
 \RequirePackage[fontset=fandol]{ctex}
 \RequirePackage{graphicx}
 \mode<presentation>
+% PDF 初始视图。可在主文件加载主题后用 \hypersetup 覆盖。
+\hypersetup{
+  pdfpagemode=FullScreen,
+  pdfpagelayout=SinglePage,
+  pdfstartview=Fit
+}
 \useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
 \useinnertheme{circles}
 \setbeamertemplate{navigation symbols}[default]
