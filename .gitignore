@@ -1,0 +1,27 @@
+# Keep the two reference PDFs and the university emblem.
+/slide.pdf
+/example.pdf
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex*
+*.toc
+*.vrb
+*.xdv
+*.pdfsync
+*.dvi
+*.lof
+*.lot
+*.bak
+*~
+.DS_Store
+Thumbs.db
+.vscode/
